@@ -1,0 +1,28 @@
+{
+    "navItems": [
+      {
+        "id": "products",
+        "name": "لیست کالا ها",
+        "icon": "Grid",
+        "href": "/products"
+      },
+      {
+        "id": "about",
+        "name": "درباره ما ",
+        "icon": "AlertCircle",
+        "href": "/about"
+      },
+      {
+        "id": "contact",
+        "name": "تماس با ما",
+        "icon": "Phone",
+        "href": "/contact"
+      }
+    ],
+    "hotline": {
+      "number": "",
+      "label": "تماس تلفنی"
+    }
+}
+
+
