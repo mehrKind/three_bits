@@ -1,4 +1,6 @@
 """Deployment settings. Set DJANGO_SETTINGS_MODULE=Bits.production in the service."""
+from django.core.exceptions import ImproperlyConfigured
+
 from .settings import *
 
 DEBUG = False
@@ -18,10 +20,14 @@ SECURE_SSL_REDIRECT = True
 SECURE_HSTS_SECONDS = 3600
 if os.getenv('TRUST_HTTPS_PROXY') == '1':
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
-if os.getenv('POSTGRES_DB'):
-    DATABASES = {'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.environ['POSTGRES_DB'], 'USER': os.environ['POSTGRES_USER'],
-        'PASSWORD': os.environ['POSTGRES_PASSWORD'], 'HOST': os.environ['POSTGRES_HOST'],
-        'PORT': os.getenv('POSTGRES_PORT', '5432'),
-    }}
+
+for key in ('DJANGO_SECRET_KEY', 'POSTGRES_DB', 'POSTGRES_USER', 'POSTGRES_HOST'):
+    if not os.getenv(key, '').strip():
+        raise ImproperlyConfigured(f'{key} is required in production.')
+
+DATABASES = {'default': {
+    'ENGINE': 'django.db.backends.postgresql',
+    'NAME': os.environ['POSTGRES_DB'], 'USER': os.environ['POSTGRES_USER'],
+    'PASSWORD': os.environ['POSTGRES_PASSWORD'], 'HOST': os.environ['POSTGRES_HOST'],
+    'PORT': os.getenv('POSTGRES_PORT', '5432'),
+}}
