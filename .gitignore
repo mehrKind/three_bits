@@ -1,0 +1,12 @@
+
+.development-keys.json
+__pycache__/
+*.py[cod]
+*.sqlite3*
+media/
+staticfiles/
+.env
+.env.*
+*.log
+*.pem
+*.key

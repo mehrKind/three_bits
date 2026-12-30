@@ -1,0 +1,54 @@
+{% extends "admin/change_form.html" %}
+
+{% block admin_change_form_document_ready %}
+
+    {{ block.super }}
+
+    <script>
+
+        (function () {
+
+            const categoryField =
+                document.getElementById("id_category");
+
+            if (!categoryField) {
+                return;
+            }
+
+            categoryField.addEventListener(
+                "change",
+                function () {
+
+                    const categoryId =
+                        this.value;
+
+                    if (!categoryId) {
+                        return;
+                    }
+
+                    /*
+                     * صفحه را دوباره باز می‌کنیم
+                     * و category را در query می‌فرستیم.
+                     */
+
+                    const url =
+                        new URL(
+                            window.location.href
+                        );
+
+                    url.searchParams.set(
+                        "category",
+                        categoryId
+                    );
+
+                    window.location.href =
+                        url.toString();
+
+                }
+            );
+
+        })();
+
+    </script>
+
+{% endblock %}
